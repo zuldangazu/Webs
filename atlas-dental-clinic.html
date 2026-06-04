@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas Dental Clinic — Алматы</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F9F6F0;
+    --ivory: #EDE8DF;
+    --warm-white: #FDFCFA;
+    --charcoal: #1C1C1A;
+    --slate: #4A4845;
+    --muted: #8A8680;
+    --gold: #B89B6A;
+    --gold-light: #D4BF9A;
+    --gold-dark: #8A7245;
+    --teal: #2D6B6B;
+    --teal-light: #E8F4F4;
+    --border: rgba(100,90,80,0.15);
+    --border-strong: rgba(100,90,80,0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(253,252,250,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    border: 0.5px solid var(--gold);
+    color: var(--gold-dark);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: white;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 0.5px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: white;
+    padding: 0.9rem 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-primary:hover { background: var(--gold-dark); }
+
+  .btn-secondary {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--gold); }
+
+  .btn-secondary::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .hero-right {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .tooth-icon {
+    width: 180px;
+    height: 180px;
+    opacity: 0.12;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    padding: 1.5rem 1.75rem;
+    width: 100%;
+    max-width: 300px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  .hero-card-price {
+    font-size: 0.85rem;
+    color: var(--gold-dark);
+    margin-top: 0.25rem;
+  }
+
+  .working-hours {
+    background: var(--charcoal);
+    color: white;
+    padding: 1.5rem 1.75rem;
+    width: 100%;
+    max-width: 300px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .working-hours .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    padding: 0.3rem 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+  }
+
+  .hours-row:last-child { border-bottom: none; }
+
+  /* SERVICES */
+  .section {
+    padding: 7rem 5rem;
+  }
+
+  .section-alt {
+    background: var(--cream);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    gap: 2rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 0.5px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--charcoal);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* PRICE GRID */
+  .price-category {
+    margin-bottom: 3.5rem;
+  }
+
+  .category-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .category-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .price-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 0;
+    border-bottom: 0.5px solid var(--border);
+    transition: padding-left 0.2s;
+    cursor: default;
+  }
+
+  .price-item:hover {
+    padding-left: 0.75rem;
+  }
+
+  .price-name {
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    font-weight: 300;
+  }
+
+  .price-value {
+    font-size: 0.88rem;
+    color: var(--gold-dark);
+    font-weight: 400;
+    white-space: nowrap;
+    margin-left: 1rem;
+  }
+
+  .price-value.tbd {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--warm-white);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+  }
+
+  .service-card:hover {
+    background: white;
+  }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-left {}
+
+  .about-text {
+    font-size: 0.92rem;
+    color: var(--slate);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-top: 2rem;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 0.87rem;
+    color: var(--slate);
+  }
+
+  .feature-list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.5rem;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .about-right {
+    background: var(--charcoal);
+    padding: 3rem 2.5rem;
+    color: white;
+  }
+
+  .about-right .section-eyebrow::before {
+    background: var(--gold-light);
+  }
+
+  .about-right .section-eyebrow {
+    color: var(--gold-light);
+  }
+
+  .about-metric {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .about-metric:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .about-metric-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .about-metric-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+    margin-top: 0.4rem;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-item {
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .contact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-value {
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  a.contact-value:hover { color: var(--gold); }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0.5px solid var(--border-strong);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+    font-weight: 300;
+  }
+
+  .form-input:focus {
+    border-color: var(--gold);
+  }
+
+  textarea.form-input {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    padding: 4rem 5rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo span { color: var(--gold-light); }
+
+  .footer-desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    max-width: 260px;
+  }
+
+  .footer-col-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .social-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .social-links a:hover { color: var(--gold-light); }
+
+  /* BANNER */
+  .banner {
+    background: var(--charcoal);
+    padding: 1.25rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .banner p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: white;
+    font-style: italic;
+  }
+
+  .banner a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.2s;
+  }
+
+  .banner a:hover { gap: 0.8rem; }
+
+  /* PRICES LAYOUT */
+  .prices-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 5rem;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 3rem 2rem; }
+    .section { padding: 4rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-grid, .contact-grid, .prices-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+    .banner { flex-direction: column; gap: 1rem; padding: 1.5rem 2rem; }
+    footer { padding: 3rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Atlas <span>Dental</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#prices">Цены</a></li>
+    <li><a href="#about">О клинике</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Записаться</a>
+</nav>
+
+<!-- BANNER -->
+<div class="banner" style="margin-top:0;">
+  <p>Бесплатная консультация для новых пациентов</p>
+  <a href="#contact">Записаться →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Сеть стоматологических клиник · Алматы</p>
+    <h1 class="hero-title">Ваша улыбка —<br>наше <em>искусство</em></h1>
+    <p class="hero-subtitle">Современная стоматология с индивидуальным подходом. От диагностики до имплантации — всё в одном месте.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Записаться на приём</a>
+      <a href="tel:+77272291864" class="btn-secondary">+7 727 229-18-64</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Клиники в&nbsp;Алматы</div>
+      </div>
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Лет опыта</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Счастливых улыбок</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <svg class="tooth-icon" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 5C30 5 15 18 15 35c0 8 3 15 7 20l5 40c1 6 5 10 8 10h3c3 0 5-4 6-10l2-12 2 12c1 6 3 10 6 10h3c3 0 7-4 8-10l5-40c4-5 7-12 7-20C85 18 70 5 50 5z" fill="currentColor"/>
+      </svg>
+      <div class="hero-card">
+        <div class="hero-card-label">Хирургия</div>
+        <div class="hero-card-value">Имплантация</div>
+        <div class="hero-card-price">от 150 000 ₸</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Ортопедия</div>
+        <div class="hero-card-value">Виниры & коронки</div>
+        <div class="hero-card-price">от 120 000 ₸</div>
+      </div>
+      <div class="working-hours">
+        <div class="label">Режим работы</div>
+        <div class="hours-row"><span>Пн – Пт</span><span>09:00 – 23:00</span></div>
+        <div class="hours-row"><span>Сб – Вс</span><span>09:00 – 19:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Специализации</p>
+      <h2 class="section-title">Все виды<br>стоматологических <em>услуг</em></h2>
+    </div>
+    <p style="font-size:0.87rem;color:var(--muted);max-width:280px;line-height:1.8;">Комплексное лечение от ведущих специалистов с использованием современного оборудования.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Хирургия</div>
+      <div class="service-desc">Имплантация, синус-лифтинг, пластика десны, удаление кист и сложные удаления. Операции по исправлению челюсти Fast&Fixed.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Терапия</div>
+      <div class="service-desc">Лечение кариеса, профессиональная чистка зубов, лечение под микроскопом. Детская стоматология от 7 000 ₸.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Ортопедия</div>
+      <div class="service-desc">Виниры и циркониевые коронки для эстетического восстановления зубов. Протезирование на имплантах.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Ортодонтия</div>
+      <div class="service-desc">Установка брекет-систем, ортодонтических пластинок и капп для исправления прикуса у взрослых и детей.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Гнатология</div>
+      <div class="service-desc">Кондилография и аксиография для диагностики нарушений височно-нижнечелюстного сустава.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Диагностика</div>
+      <div class="service-desc">КТ зубов, ОПТГ, прицельный снимок зуба. Современная лучевая диагностика для точного лечения.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="section section-alt" id="prices">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Прайс-лист</p>
+      <h2 class="section-title">Прозрачные <em>цены</em></h2>
+    </div>
+    <p style="font-size:0.87rem;color:var(--muted);max-width:300px;line-height:1.8;">Обновлено ноябрь 2025. Точная стоимость определяется после бесплатной консультации.</p>
+  </div>
+  <div class="prices-layout">
+    <div>
+      <div class="price-category">
+        <div class="category-title">Хирургия <span class="category-count">7 услуг</span></div>
+        <div class="price-item"><span class="price-name">Имплантация</span><span class="price-value">от 150 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Пластика десны</span><span class="price-value">от 100 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Синус-лифтинг</span><span class="price-value">от 350 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Подрезание уздечки</span><span class="price-value">от 8 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Сложные удаления</span><span class="price-value">от 25 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Удаление кисты</span><span class="price-value tbd">По запросу</span></div>
+        <div class="price-item"><span class="price-name">Fast&Fixed</span><span class="price-value tbd">По запросу</span></div>
+      </div>
+      <div class="price-category">
+        <div class="category-title">Терапия <span class="category-count">4 услуги</span></div>
+        <div class="price-item"><span class="price-name">Чистка зубов</span><span class="price-value">от 25 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Лечение под микроскопом</span><span class="price-value">от 50 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Детское лечение</span><span class="price-value">от 7 000 ₸</span></div>
+        <div class="price-item"><span class="price-name">Лечение кариеса</span><span class="price-value">от 21 000 ₸</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="price-category">
+        <div class="category-title">Ортопедия <span class="category-count">1 услуга</span></div>
+        <div class="price-item"><span class="price-name">Виниры, циркониевые коронки</span><span class="price-value">от 120 000 ₸</span></div>
+      </div>
+      <div class="price-category">
+        <div class="category-title">Ортодонтия <span class="category-count">1 услуга</span></div>
+        <div class="price-item"><span class="price-name">Брекеты, пластинки, капы</span><span class="price-value tbd">По запросу</span></div>
+      </div>
+      <div class="price-category">
+        <div class="category-title">Гнатология <span class="category-count">1 услуга</span></div>
+        <div class="price-item"><span class="price-name">Кондилография / аксиография</span><span class="price-value tbd">По запросу</span></div>
+      </div>
+      <div class="price-category">
+        <div class="category-title">Ортогнатическая хирургия <span class="category-count">1 услуга</span></div>
+        <div class="price-item"><span class="price-name">Сложные операции по исправлению челюсти</span><span class="price-value tbd">По запросу</span></div>
+      </div>
+      <div class="price-category">
+        <div class="category-title">Детский стоматолог <span class="category-count">1 услуга</span></div>
+        <div class="price-item"><span class="price-name">Детский приём, лечение молочных зубов</span><span class="price-value">9 000 ₸</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="section-eyebrow">О клинике</p>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Точность. Забота.<br><em>Результат.</em></h2>
+      <p class="about-text">Концепция работы клиники построена на точности диагностических процедур и внимательном отношении к каждому пациенту. Мы оказываем все виды стоматологических услуг — от лечения зубов до исправления прикуса.</p>
+      <p class="about-text">Три современных центра в Алматы и собственная многопрофильная лаборатория позволяют нам предоставлять полный цикл лечения без лишних направлений.</p>
+      <ul class="feature-list">
+        <li>Бесплатная консультация для каждого пациента</li>
+        <li>Современное оборудование — КТ, ОПТГ, лечение под микроскопом</li>
+        <li>Доступная среда для людей с ограниченными возможностями</li>
+        <li>Детские специалисты и комфортная атмосфера для детей</li>
+        <li>Гнатологическая диагностика — редкая услуга в Алматы</li>
+      </ul>
+    </div>
+    <div class="about-right">
+      <p class="section-eyebrow" style="margin-bottom:2rem;">Наши достижения</p>
+      <div class="about-metric">
+        <div class="about-metric-num">3</div>
+        <div class="about-metric-label">Клиники в Алматы — Сатпаева, Абая, Брусиловского</div>
+      </div>
+      <div class="about-metric">
+        <div class="about-metric-num">7+</div>
+        <div class="about-metric-label">Направлений стоматологии в одном месте</div>
+      </div>
+      <div class="about-metric">
+        <div class="about-metric-num">1</div>
+        <div class="about-metric-label">Собственная многопрофильная лаборатория</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Записаться</p>
+      <h2 class="section-title">Ждём вас<br>в нашей <em>клинике</em></h2>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item">
+        <div class="contact-label">Телефон</div>
+        <a href="tel:+77272291864" class="contact-value">+7 727 229-18-64</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Адреса клиник</div>
+        <div class="contact-value" style="font-size:0.88rem;line-height:2;">
+          ул. Сатпаева, 16, 1 этаж<br>
+          пр. Абая, 150/230 блок 2<br>
+          ул. Брусиловского, 163 (ЖК Манхеттен)
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Режим работы</div>
+        <div class="contact-value" style="font-size:0.88rem;line-height:2;">
+          Пн – Пт: 09:00 – 23:00<br>
+          Сб – Вс: 09:00 – 19:00
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Instagram</div>
+        <a href="https://www.instagram.com/atlasdental.kz" target="_blank" class="contact-value">@atlasdental.kz</a>
+      </div>
+    </div>
+    <div>
+      <div class="form-group">
+        <label class="form-label" for="name">Ваше имя</label>
+        <input class="form-input" type="text" id="name" placeholder="Введите имя">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="phone">Телефон</label>
+        <input class="form-input" type="tel" id="phone" placeholder="+7 (___) ___-__-__">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="service">Услуга</label>
+        <select class="form-input" id="service">
+          <option value="">Выберите услугу</option>
+          <option>Имплантация</option>
+          <option>Виниры / Коронки</option>
+          <option>Лечение кариеса</option>
+          <option>Брекеты / Капы</option>
+          <option>Чистка зубов</option>
+          <option>Детская стоматология</option>
+          <option>Хирургия</option>
+          <option>Консультация</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="message">Комментарий</label>
+        <textarea class="form-input" id="message" placeholder="Опишите вашу ситуацию или пожелания..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:1rem;" onclick="alert('Спасибо! Мы свяжемся с вами в ближайшее время.')">Отправить заявку</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Atlas <span>Dental</span> Clinic</div>
+      <p class="footer-desc">Сеть современных стоматологических клиник в Алматы. Делаем вашу улыбку красивее с заботой и профессионализмом.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Услуги</div>
+      <ul class="footer-links">
+        <li><a href="#services">Хирургия</a></li>
+        <li><a href="#services">Терапия</a></li>
+        <li><a href="#services">Ортопедия</a></li>
+        <li><a href="#services">Ортодонтия</a></li>
+        <li><a href="#services">Гнатология</a></li>
+        <li><a href="#services">Детский стоматолог</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Клиники</div>
+      <ul class="footer-links">
+        <li><a href="#contact">Сатпаева, 16</a></li>
+        <li><a href="#contact">Абая, 150/230</a></li>
+        <li><a href="#contact">Брусиловского, 163</a></li>
+      </ul>
+      <div style="margin-top:1.5rem;">
+        <div class="footer-col-title">Контакты</div>
+        <ul class="footer-links">
+          <li><a href="tel:+77272291864">+7 727 229-18-64</a></li>
+          <li><a href="https://www.instagram.com/atlasdental.kz" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Atlas Dental Clinic. Алматы, Казахстан.</span>
+    <div class="social-links">
+      <a href="https://www.instagram.com/atlasdental.kz" target="_blank">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.style.boxShadow = '0 2px 24px rgba(0,0,0,0.07)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
